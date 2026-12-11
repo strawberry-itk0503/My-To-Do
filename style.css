@@ -1,0 +1,673 @@
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 20px;
+  font-family:
+    "Yu Gothic",
+    "Hiragino Kaku Gothic ProN",
+    Meiryo,
+    sans-serif;
+  background: #f6f5f2;
+  color: #444444;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.header-subtitle {
+  margin: 5px 0 0;
+  color: #888888;
+  font-size: 14px;
+}
+
+.clock-area {
+  min-width: 155px;
+  text-align: right;
+}
+
+.clock-label {
+  margin: 0 0 4px;
+  color: #888888;
+  font-size: 14px;
+}
+
+.current-time {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.current-date {
+  margin: 4px 0 0;
+  color: #888888;
+  font-size: 14px;
+}
+
+/* =========================
+   メインレイアウト
+========================= */
+
+.main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+/* =========================
+   見出し
+========================= */
+
+h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.todo-form-section,
+.todo-section {
+  margin-bottom: 30px;
+}
+
+/* =========================
+   ToDo追加フォーム
+========================= */
+
+.todo-form-section {
+  padding: 25px;
+  background: #f8f7f5;
+  border-radius: 14px;
+}
+
+.todo-form {
+  margin-top: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-group label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #444444;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: 2px solid #b9c9d9;
+  border-color: #91a9c0;
+}
+
+.form-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.add-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 9px;
+  background: #758da4;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.add-button:hover {
+  background: #5e778f;
+}
+
+/* =========================
+   期限警告
+========================= */
+
+.warning-section {
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 1px solid #edc8a8;
+  border-radius: 12px;
+  background: #fff8f1;
+}
+
+.warning-section h2 {
+  margin-bottom: 14px;
+  color: #a65e35;
+}
+
+.warning-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.warning-icon {
+  flex-shrink: 0;
+  color: #d17b45;
+  font-size: 20px;
+}
+
+.warning-text {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.warning-category {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #888888;
+  font-size: 13px;
+}
+
+/* =========================
+   ToDo一覧
+========================= */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.todo-count {
+  color: #888888;
+  font-size: 15px;
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid #eeeeee;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.todo-checkbox {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #758da4;
+}
+
+.todo-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.todo-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.category-label {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.category-study {
+  background: #e8eff8;
+  color: #52749a;
+}
+
+.category-hobby {
+  background: #f8eaf0;
+  color: #a66c85;
+}
+
+.category-misc {
+  background: #f2eee3;
+  color: #8b7952;
+}
+
+.todo-date {
+  color: #777777;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.todo-date.tomorrow {
+  color: #c16c39;
+  font-weight: 700;
+}
+
+.completed .todo-text {
+  color: #aaaaaa;
+  text-decoration: line-through;
+}
+
+.completed .todo-details {
+  opacity: 0.55;
+}
+
+.delete-button {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid #e6dada;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #a16e6e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.delete-button:hover {
+  background: #f9eeee;
+}
+
+.empty-message {
+  padding: 30px 10px;
+  color: #999999;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* =========================
+   カレンダー
+========================= */
+
+.calendar-section {
+  align-self: start;
+  padding: 22px;
+  border: 1px solid #eeeeee;
+  border-radius: 14px;
+  background: #fcfbfa;
+}
+
+.calendar-heading {
+  margin-bottom: 20px;
+}
+
+.calendar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.calendar-navigation h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.month-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: #eeeeee;
+  color: #555555;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.month-button:hover {
+  background: #dddddd;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 10px;
+}
+
+.calendar-weekdays span {
+  padding: 6px 0;
+  color: #888888;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.calendar-weekdays span:first-child {
+  color: #d08080;
+}
+
+.calendar-weekdays span:last-child {
+  color: #7c94b4;
+}
+
+.calendar-days {
+  row-gap: 7px;
+}
+
+.calendar-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: auto;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #444444;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.calendar-day:hover {
+  background: #eeeeee;
+}
+
+.calendar-day.today {
+  background: #758da4;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.calendar-day.has-todo::after {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d28b68;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.calendar-day.today.has-todo::after {
+  background: #ffffff;
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: #777777;
+  font-size: 13px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d28b68;
+}
+
+.calendar-help {
+  margin: 13px 0 0;
+  color: #999999;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* =========================
+   ポイント表示
+========================= */
+
+.points-section {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #e9e6e2;
+}
+
+.points-section h2 {
+  margin-bottom: 16px;
+  font-size: 19px;
+}
+
+.points-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.point-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 13px 5px;
+  border-radius: 10px;
+  background: #edf1f5;
+}
+
+.point-label {
+  color: #6c7d8e;
+  font-size: 13px;
+}
+
+.point-value {
+  margin-top: 7px;
+  color: #6688a8;
+  font-size: 25px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.point-value small {
+  font-size: 12px;
+}
+
+.points-note {
+  margin: 13px 0 0;
+  color: #999999;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================
+   フッター
+========================= */
+
+footer {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #eeeeee;
+  color: #999999;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+
+@media (max-width: 850px) {
+  body {
+    padding: 15px;
+  }
+
+  .app {
+    padding: 20px;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .calendar-section {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 8px;
+  }
+
+  .app {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .app-header {
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .header-subtitle {
+    font-size: 11px;
+  }
+
+  .clock-area {
+    min-width: 110px;
+  }
+
+  .current-time {
+    font-size: 21px;
+  }
+
+  .current-date,
+  .clock-label {
+    font-size: 11px;
+  }
+
+  .form-options {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-item {
+    padding: 13px 10px;
+    gap: 9px;
+  }
+
+  .todo-text {
+    font-size: 15px;
+  }
+
+  .delete-button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .warning-category {
+    display: none;
+  }
+
+  .points-list {
+    gap: 5px;
+  }
+
+  .point-card {
+    padding: 12px 3px;
+  }
+
+  .point-value {
+    font-size: 21px;
+  }
+}

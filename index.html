@@ -1,0 +1,188 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <main class="app">
+
+    <header class="app-header">
+      <div class="header-title">
+        <div>
+          <h1>My ToDo</h1>
+          <p class="header-subtitle">毎日のやることを整理しよう</p>
+        </div>
+      </div>
+
+      <div class="clock-area">
+        <p class="clock-label">現在時刻</p>
+        <p id="current-time" class="current-time">--:--:--</p>
+        <p id="current-date" class="current-date"></p>
+      </div>
+    </header>
+
+    <div class="main-layout">
+
+      <section class="main-content">
+
+        <section class="todo-form-section">
+          <h2>新しいToDoを追加</h2>
+
+          <form id="todo-form" class="todo-form">
+
+            <div class="form-group">
+              <label for="todo-input">やること</label>
+              <input
+                id="todo-input"
+                type="text"
+                maxlength="100"
+                placeholder="やることを入力してください"
+                required
+              >
+            </div>
+
+            <div class="form-options">
+
+              <div class="form-group">
+                <label for="todo-category">カテゴリー</label>
+                <select id="todo-category">
+                  <option value="勉強">勉強</option>
+                  <option value="趣味">趣味</option>
+                  <option value="雑事" selected>雑事</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="todo-date">期限（日付のみ）</label>
+                <input id="todo-date" type="date">
+              </div>
+
+            </div>
+
+            <button type="submit" class="add-button">
+              ＋ ToDoを追加
+            </button>
+
+          </form>
+        </section>
+
+        <section class="warning-section" id="warning-section" hidden>
+          <h2>期限のお知らせ</h2>
+          <div id="warning-list"></div>
+        </section>
+
+        <section class="todo-section">
+          <div class="section-heading">
+            <h2>ToDo一覧</h2>
+            <span id="todo-count" class="todo-count">0件</span>
+          </div>
+
+          <ul id="todo-list" class="todo-list"></ul>
+
+          <p id="empty-message" class="empty-message">
+            ToDoはありません。
+          </p>
+        </section>
+
+      </section>
+
+      <aside class="calendar-section">
+
+        <div class="calendar-heading">
+          <h2>カレンダー</h2>
+        </div>
+
+        <div class="calendar-navigation">
+          <button
+            type="button"
+            id="prev-month"
+            class="month-button"
+            aria-label="前の月"
+          >‹</button>
+
+          <h3 id="calendar-month"></h3>
+
+          <button
+            type="button"
+            id="next-month"
+            class="month-button"
+            aria-label="次の月"
+          >›</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span>土</span>
+        </div>
+
+        <div id="calendar-days" class="calendar-days"></div>
+
+        <div class="calendar-legend">
+          <span class="legend-dot"></span>
+          <span>期限のあるToDo</span>
+        </div>
+
+        <p class="calendar-help">
+          日付をクリックすると、追加欄の期限に設定できます。
+        </p>
+
+        <!-- ポイント表示 -->
+        <section class="points-section">
+          <h2>獲得ポイント</h2>
+
+          <div class="points-list">
+
+            <div class="point-card">
+              <span class="point-label">週間</span>
+              <div class="point-value">
+                <span id="weekly-points">0</span>
+                <small>pt</small>
+              </div>
+            </div>
+
+            <div class="point-card">
+              <span class="point-label">月間</span>
+              <div class="point-value">
+                <span id="monthly-points">0</span>
+                <small>pt</small>
+              </div>
+            </div>
+
+            <div class="point-card">
+              <span class="point-label">年間</span>
+              <div class="point-value">
+                <span id="yearly-points">0</span>
+                <small>pt</small>
+              </div>
+            </div>
+
+          </div>
+
+          <p class="points-note">
+            タスクを1つ完了すると10ポイント獲得！
+          </p>
+        </section>
+
+      </aside>
+
+    </div>
+
+    <footer>
+      データはこのブラウザに保存されます。
+    </footer>
+
+  </main>
+
+</body>
+</html>
